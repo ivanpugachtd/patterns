@@ -1,10 +1,16 @@
-### When to use
+## When to use
 
-## 1. When at the beginning types and dependencies of objects with wich code should work are unknown
-# Note: It allows to separate business logic with concrete objects, so when time comes to extend transport in logistic app for example we had CarTransport and need to create ShipTransport the main logic will be the same, details will be on concrete class to easily extend 
+### 1. When your code should work with objects whose exact types are not known beforehand
+Factory Method is useful when the core business logic should stay independent from concrete product classes.
 
-## 2. When you want to allow users to extend parts of framework or library
-# Note: For example we have UI framework, all buttons are rectangles, and we want to add round, we are createing class RoundButton, how to make our framework create round ones instead of rectangle? You are creating UIWithRoundButtons form framework's base class UIFramework, and we should override something like "create_button" method to wire RoundButton, then we should use UIWithRoundButtons, instead of standard UIFramework
+For example, in a logistics application, the main workflow may work with a generic `Transport` interface. At first, the system may use `CarTransport`, but later you may want to add `ShipTransport`. With Factory Method, you can extend the system without changing the main business logic. The common logic stays in one place, while object creation details are moved to concrete creator classes.
 
-## 3. To save system's resources, reusing already created objects, instead of creation new ones
-# Note: Working with heavy or resources demanding objects like DB connection, file system and so on, factory method can be a place to put the code once and reuse without creating storage and keeping track of all created objects, check if it is created and return or create, probably constructor can be the place, however constructor is must return new object usually, so factory method can be a solution and sometimes can be more convinient to extend and override.
+### 2. When you want to give users of a framework or library a way to extend internal components
+Factory Method is a common way to let users customize parts of a framework by overriding object creation.
+
+For example, imagine a UI framework that creates standard rectangular buttons. If a developer wants the framework to create round buttons instead, they can define a `RoundButton` class and subclass the framework base class, overriding something like `create_button()` to return the new button type. Then the custom framework subclass can be used instead of the default one.
+
+### 3. When you want to centralize object creation and make it easier to customize or extend later
+Factory Method is useful when object creation may become more complex over time, and you do not want that logic scattered across the codebase.
+
+The factory method can serve as a single place where creation logic is defined. Later, this place can be extended with additional behavior such as configuration, validation, logging, caching, or reusing existing objects if needed. However, resource reuse is not the main purpose of Factory Method itself — it is only a possible extension of the creation process.
